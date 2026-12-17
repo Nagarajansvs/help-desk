@@ -1,11 +1,15 @@
 import mongoose from 'mongoose';
 
+// The only allowed values. Validation and the dashboard use these lists too.
+export const TICKET_STATUSES = ['Open', 'In Progress', 'Resolved'];
+export const TICKET_PRIORITIES = ['Low', 'Medium', 'High'];
+
 const ticketSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 120 },
     description: { type: String, required: true, trim: true, maxlength: 2000 },
-    status: { type: String, enum: ['Open', 'In Progress', 'Resolved'], default: 'Open' },
-    priority: { type: String, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
+    status: { type: String, enum: TICKET_STATUSES, default: 'Open' },
+    priority: { type: String, enum: TICKET_PRIORITIES, default: 'Medium' },
     // Stores the id of the User who created this ticket
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   },

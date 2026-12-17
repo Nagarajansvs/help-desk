@@ -1,4 +1,5 @@
 import { body, validationResult } from 'express-validator';
+import { TICKET_PRIORITIES, TICKET_STATUSES } from '../models/Ticket.js';
 
 // "bail" stops checking a field after its first error
 const emailRule = body('email')
@@ -37,6 +38,22 @@ function textRule(field, label, max) {
 export const ticketRules = [
   textRule('title', 'Title', 120),
   textRule('description', 'Description', 2000),
+];
+
+// Checks a field that may be left out, but must be one of the allowed values if sent
+function choiceRule(field, label, values) {
+  return body(field)
+    .optional()
+    .custom((value) => values.includes(value))
+    .withMessage(`${label} must be one of: ${values.join(', ')}`);
+}
+
+export const updateTicketRules = [
+  choiceRule('status', 'Status', TICKET_STATUSES),
+  choiceRule('priority', 'Priority', TICKET_PRIORITIES),
+  body()
+    .custom((value) => value?.status !== undefined || value?.priority !== undefined)
+    .withMessage('Send a status or a priority'),
 ];
 
 export const commentRules = [textRule('message', 'Comment', 1000)];

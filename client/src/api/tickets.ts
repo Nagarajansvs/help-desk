@@ -1,5 +1,5 @@
 import api from './client';
-import type { Comment, Ticket } from '../types/ticket';
+import type { Comment, Ticket, TicketChanges } from '../types/ticket';
 
 export async function getTickets() {
   const { data } = await api.get<{ tickets: Ticket[] }>('/tickets');
@@ -13,6 +13,12 @@ export async function getTicket(id: string) {
 
 export async function createTicket(title: string, description: string) {
   const { data } = await api.post<{ ticket: Ticket }>('/tickets', { title, description });
+  return data.ticket;
+}
+
+// Admins only
+export async function updateTicket(id: string, changes: TicketChanges) {
+  const { data } = await api.patch<{ ticket: Ticket }>(`/tickets/${id}`, changes);
   return data.ticket;
 }
 

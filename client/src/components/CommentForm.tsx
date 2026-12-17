@@ -9,10 +9,11 @@ import TextAreaField from './TextAreaField';
 
 interface Props {
   ticketId: string;
+  label: string;
   onAdded: (comment: Comment) => void;
 }
 
-export default function CommentForm({ ticketId, onAdded }: Props) {
+export default function CommentForm({ ticketId, label, onAdded }: Props) {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -35,7 +36,7 @@ export default function CommentForm({ ticketId, onAdded }: Props) {
     <form className="mt-4" onSubmit={handleSubmit}>
       {errors && <ErrorAlert message={errors.message} />}
       <TextAreaField
-        label="Add a comment"
+        label={label}
         required
         rows={3}
         maxLength={1000}
@@ -44,7 +45,7 @@ export default function CommentForm({ ticketId, onAdded }: Props) {
         error={errors?.fields.message}
       />
       <button className="btn btn-primary" disabled={submitting}>
-        {submitting ? 'Adding...' : 'Add comment'}
+        {submitting ? 'Sending...' : 'Send'}
       </button>
     </form>
   );

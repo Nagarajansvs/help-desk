@@ -2,7 +2,7 @@
 
 A simple full stack app where users raise support tickets and admins manage them.
 
-**Current status:** Phases 1, 2 and 3 done and tested. Phase 4 not started. (Update this line after each phase.)
+**Current status:** Phases 1 to 4 done and tested. Phase 5 not started. (Update this line after each phase.)
 
 ## 1. Rules
 
@@ -93,7 +93,7 @@ help-desk/
 
 | Where  | Name                                             | Purpose                                       |
 | ------ | ------------------------------------------------ | --------------------------------------------- |
-| server | `PORT`                                           | Local port, e.g. 5000 (Render sets its own)   |
+| server | `PORT`                                           | Local port, e.g. 5050 (Render sets its own)   |
 | server | `MONGO_URI`                                      | Atlas connection string                       |
 | server | `JWT_SECRET`                                     | Long random string used to sign login tokens  |
 | server | `JWT_EXPIRES_IN`                                 | e.g. `7d`                                     |

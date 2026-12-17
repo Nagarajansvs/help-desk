@@ -5,9 +5,14 @@ import { getTickets } from '../api/tickets';
 import ErrorAlert from '../components/ErrorAlert';
 import Loading from '../components/Loading';
 import TicketBadges from '../components/TicketBadges';
+import TicketOwner from '../components/TicketOwner';
+import { useAuth } from '../context/AuthContext';
 import type { Ticket } from '../types/ticket';
 
+// Users see their own tickets here. Admins see every ticket and who created it.
 export default function Tickets() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [tickets, setTickets] = useState<Ticket[] | null>(null); // null = not loaded yet
   const [error, setError] = useState('');
 
@@ -27,10 +32,12 @@ export default function Tickets() {
   return (
     <>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <h1 className="h3 mb-0">My tickets</h1>
-        <Link className="btn btn-primary" to="/tickets/new">
-          New ticket
-        </Link>
+        <h1 className="h3 mb-0">{isAdmin ? 'All tickets' : 'My tickets'}</h1>
+        {!isAdmin && (
+          <Link className="btn btn-primary" to="/tickets/new">
+            New ticket
+          </Link>
+        )}
       </div>
 
       {error && <ErrorAlert message={error} onRetry={() => void loadTickets()} />}
@@ -38,7 +45,9 @@ export default function Tickets() {
 
       {!error && tickets?.length === 0 && (
         <div className="text-center text-secondary border rounded p-5">
-          You have no tickets yet. Create one when you need help.
+          {isAdmin
+            ? 'No one has created a ticket yet.'
+            : 'You have no tickets yet. Create one when you need help.'}
         </div>
       )}
 
@@ -53,6 +62,7 @@ export default function Tickets() {
               <div className="d-flex flex-column flex-md-row justify-content-between gap-2">
                 <div className="text-break">
                   <div className="fw-semibold">{ticket.title}</div>
+                  {isAdmin && <TicketOwner ticket={ticket} />}
                   <small className="text-secondary">
                     Created {new Date(ticket.createdAt).toLocaleString()}
                   </small>

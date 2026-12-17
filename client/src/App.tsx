@@ -22,11 +22,15 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Users only (admins get their own ticket pages in Phase 4) */}
-          <Route element={<ProtectedRoute role="user" />}>
+          {/* Anyone logged in. Users get their own tickets, admins get all tickets. */}
+          <Route element={<ProtectedRoute />}>
             <Route path="/tickets" element={<Tickets />} />
-            <Route path="/tickets/new" element={<NewTicket />} />
             <Route path="/tickets/:id" element={<TicketDetail />} />
+          </Route>
+
+          {/* Users only */}
+          <Route element={<ProtectedRoute role="user" />}>
+            <Route path="/tickets/new" element={<NewTicket />} />
           </Route>
 
           {/* Admins only */}
