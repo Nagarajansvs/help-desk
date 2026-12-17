@@ -1,4 +1,4 @@
-import { body, validationResult } from 'express-validator';
+import { body, query, validationResult } from 'express-validator';
 import { TICKET_PRIORITIES, TICKET_STATUSES } from '../models/Ticket.js';
 
 // "bail" stops checking a field after its first error
@@ -38,6 +38,20 @@ function textRule(field, label, max) {
 export const ticketRules = [
   textRule('title', 'Title', 120),
   textRule('description', 'Description', 2000),
+];
+
+// For the ticket list. Empty values are fine and mean "no filter".
+// A wrong page or limit is not an error: getPagination.js corrects it.
+export const listTicketRules = [
+  query('search')
+    .optional({ values: 'falsy' })
+    .isString().withMessage('Search must be text').bail()
+    .custom((value) => value.length <= 100)
+    .withMessage('Search can have at most 100 characters'),
+  query('status')
+    .optional({ values: 'falsy' })
+    .custom((value) => TICKET_STATUSES.includes(value))
+    .withMessage(`Status must be one of: ${TICKET_STATUSES.join(', ')}`),
 ];
 
 // Checks a field that may be left out, but must be one of the allowed values if sent

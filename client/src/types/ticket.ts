@@ -16,6 +16,20 @@ export interface Ticket {
   updatedAt: string;
 }
 
+// One page of the ticket list
+export interface TicketPage {
+  tickets: Ticket[];
+  page: number;
+  totalPages: number;
+  total: number; // all matching tickets, not only the ones on this page
+}
+
+export interface TicketQuery {
+  search: string;
+  status: TicketStatus | '';
+  page: string;
+}
+
 export interface TicketChanges {
   status?: TicketStatus;
   priority?: TicketPriority;

@@ -2,7 +2,7 @@
 
 A simple full stack app where users raise support tickets and admins manage them.
 
-**Current status:** Phases 1 to 4 done and tested. Phase 5 not started. (Update this line after each phase.)
+**Current status:** Phases 1 to 5 done and tested. Phase 6 not started. (Update this line after each phase.)
 
 ## 1. Rules
 
@@ -67,8 +67,8 @@ help-desk/
 │       ├── routes/              # auth, ticket, dashboard
 │       ├── controllers/         # auth, ticket, comment, dashboard
 │       ├── middleware/          # auth.js, validate.js, errorHandler.js
-│       ├── utils/               # generateToken.js, sendEmail.js
-│       └── scripts/seedAdmin.js # creates the first admin
+│       ├── utils/               # generateToken.js, escapeRegex.js, getPagination.js, sendEmail.js
+│       └── scripts/             # seedAdmin.js, sampleTickets.js (test data)
 └── client/
     ├── .env.example
     ├── vercel.json              # makes page refresh work on Vercel

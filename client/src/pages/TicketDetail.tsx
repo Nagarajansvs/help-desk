@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { getFormErrors } from '../api/errors';
 import { getComments, getTicket } from '../api/tickets';
 import AdminControls from '../components/AdminControls';
@@ -13,6 +13,7 @@ import type { Comment, Ticket } from '../types/ticket';
 
 export default function TicketDetail() {
   const { id = '' } = useParams();
+  const location = useLocation();
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [ticket, setTicket] = useState<Ticket | null>(null);
@@ -38,7 +39,7 @@ export default function TicketDetail() {
   return (
     <div className="row justify-content-center">
       <div className="col-lg-8">
-        <Link className="d-inline-block mb-3" to="/tickets">
+        <Link className="d-inline-block mb-3" to={`/tickets${location.state?.listSearch ?? ''}`}>
           &larr; {isAdmin ? 'Back to all tickets' : 'Back to my tickets'}
         </Link>
 

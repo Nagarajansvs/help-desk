@@ -1,4 +1,6 @@
 import Ticket from '../models/Ticket.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
+import { getPagination } from '../utils/getPagination.js';
 
 // populate() swaps the createdBy id for these details from the User collection
 const OWNER_FIELDS = 'name email';
@@ -13,15 +15,29 @@ export async function createTicket(req, res) {
   res.status(201).json({ ticket });
 }
 
-// GET /api/tickets
+// GET /api/tickets?search=printer&status=Open&page=1&limit=10
 export async function getTickets(req, res) {
   // An empty filter means "every ticket", so only admins may get it
   const filter = req.user.role === 'admin' ? {} : { createdBy: req.user._id };
 
+  // Each of these makes the list smaller. They never replace the createdBy filter above.
+  const search = req.query.search?.trim();
+  if (search) {
+    const pattern = { $regex: escapeRegex(search), $options: 'i' }; // i = ignore upper/lower case
+    filter.$or = [{ title: pattern }, { description: pattern }];
+  }
+  if (req.query.status) filter.status = req.query.status;
+
+  // Count every match first, then load only the tickets of one page
+  const total = await Ticket.countDocuments(filter);
+  const { page, limit, totalPages, skip } = getPagination(req.query, total);
+
   const tickets = await Ticket.find(filter)
-    .sort({ createdAt: -1 })
+    .sort({ createdAt: -1, _id: -1 }) // _id keeps the order fixed if two dates are equal
+    .skip(skip)
+    .limit(limit)
     .populate('createdBy', OWNER_FIELDS);
-  res.json({ tickets });
+  res.json({ tickets, page, totalPages, total });
 }
 
 // GET /api/tickets/:id (loadTicket has already found the ticket)

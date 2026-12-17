@@ -8,13 +8,19 @@ import {
 import { addComment, getComments } from '../controllers/commentController.js';
 import { adminOnly, protect, userOnly } from '../middleware/auth.js';
 import { loadTicket } from '../middleware/loadTicket.js';
-import { commentRules, ticketRules, updateTicketRules, validate } from '../middleware/validate.js';
+import {
+  commentRules,
+  listTicketRules,
+  ticketRules,
+  updateTicketRules,
+  validate,
+} from '../middleware/validate.js';
 
 const router = Router();
 
 router.use(protect); // every ticket route needs a login
 
-router.get('/', getTickets);
+router.get('/', listTicketRules, validate, getTickets);
 router.post('/', userOnly, ticketRules, validate, createTicket);
 router.get('/:id', loadTicket, getTicket);
 // adminOnly runs first, so a normal user is stopped before anything else happens

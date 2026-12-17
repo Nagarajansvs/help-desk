@@ -1,9 +1,10 @@
 import api from './client';
-import type { Comment, Ticket, TicketChanges } from '../types/ticket';
+import type { Comment, Ticket, TicketChanges, TicketPage, TicketQuery } from '../types/ticket';
 
-export async function getTickets() {
-  const { data } = await api.get<{ tickets: Ticket[] }>('/tickets');
-  return data.tickets;
+// "signal" lets the page cancel the request
+export async function getTickets(query: TicketQuery, signal: AbortSignal) {
+  const { data } = await api.get<TicketPage>('/tickets', { params: query, signal });
+  return data;
 }
 
 export async function getTicket(id: string) {

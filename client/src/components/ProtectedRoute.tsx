@@ -10,7 +10,7 @@ export default function ProtectedRoute({ role }: { role?: User['role'] }) {
 
   if (!user) {
     // Remember the page, so we can come back to it after login
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
   if (role && user.role !== role) {
     return <Navigate to="/" replace />; // "/" opens the right home page for each role
