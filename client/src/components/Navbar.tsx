@@ -14,16 +14,17 @@ export default function Navbar() {
         {user ? (
           <>
             <div className="navbar-nav me-auto">
-              <NavLink className="nav-link" to="/tickets">
-                Tickets
-              </NavLink>
-              {user.role === 'admin' && (
+              {user.role === 'admin' ? (
                 <NavLink className="nav-link" to="/dashboard">
                   Dashboard
                 </NavLink>
+              ) : (
+                <NavLink className="nav-link" to="/tickets">
+                  My tickets
+                </NavLink>
               )}
             </div>
-            <span className="navbar-text me-3">
+            <span className="navbar-text me-3 text-break">
               {user.name} ({user.role})
             </span>
             <button className="btn btn-sm btn-outline-light" onClick={logout}>

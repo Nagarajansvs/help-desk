@@ -32,3 +32,11 @@ export function adminOnly(req, res, next) {
   }
   next();
 }
+
+// Use after protect. Allows the request only if the user is not an admin
+export function userOnly(req, res, next) {
+  if (req.user.role !== 'user') {
+    return res.status(403).json({ message: 'Only users can do this' });
+  }
+  next();
+}

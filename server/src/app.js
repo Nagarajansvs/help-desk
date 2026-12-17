@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import authRoutes from './routes/authRoutes.js';
+import ticketRoutes from './routes/ticketRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -16,6 +17,7 @@ app.get('/api/health', (req, res) => {
   res.json({ message: 'API is running' });
 });
 app.use('/api/auth', authRoutes);
+app.use('/api/tickets', ticketRoutes);
 
 // These must stay last
 app.use(notFound);

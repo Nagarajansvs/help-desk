@@ -4,7 +4,9 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import NewTicket from './pages/NewTicket';
 import Register from './pages/Register';
+import TicketDetail from './pages/TicketDetail';
 import Tickets from './pages/Tickets';
 
 export default function App() {
@@ -20,13 +22,15 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Login needed */}
-          <Route element={<ProtectedRoute />}>
+          {/* Users only (admins get their own ticket pages in Phase 4) */}
+          <Route element={<ProtectedRoute role="user" />}>
             <Route path="/tickets" element={<Tickets />} />
+            <Route path="/tickets/new" element={<NewTicket />} />
+            <Route path="/tickets/:id" element={<TicketDetail />} />
           </Route>
 
-          {/* Admin only */}
-          <Route element={<ProtectedRoute adminOnly />}>
+          {/* Admins only */}
+          <Route element={<ProtectedRoute role="admin" />}>
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
 

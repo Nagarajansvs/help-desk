@@ -2,7 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getCurrentUser, loginUser, registerUser } from '../api/auth';
-import { getToken, removeToken, saveToken } from '../api/client';
+import api, { getToken, removeToken, saveToken } from '../api/client';
+import ErrorAlert from '../components/ErrorAlert';
+import Loading from '../components/Loading';
 import type { User } from '../types/user';
 
 interface AuthContextValue {
@@ -17,6 +19,18 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  // If the login expires while using the app, log out. ProtectedRoute then shows the login page.
+  useEffect(() => {
+    const interceptor = api.interceptors.response.use(undefined, (error: unknown) => {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        removeToken();
+        setUser(null);
+      }
+      return Promise.reject(error);
+    });
+    return () => api.interceptors.response.eject(interceptor);
+  }, []);
 
   // After a page refresh, use the saved token to find out who is logged in
   const loadUser = useCallback(async () => {
@@ -57,28 +71,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function logout() {
     removeToken();
-    setUser(null);
+    // A full page load clears everything the last user had on screen
+    window.location.assign('/login');
   }
 
-  if (status === 'loading') {
-    return (
-      <div className="text-center py-5">
-        <div className="spinner-border" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-      </div>
-    );
-  }
+  if (status === 'loading') return <Loading />;
 
   if (status === 'error') {
     return (
       <div className="container py-5">
-        <div className="alert alert-danger" role="alert">
-          Cannot reach the server.{' '}
-          <button className="btn btn-sm btn-danger ms-2" onClick={() => void loadUser()}>
-            Try again
-          </button>
-        </div>
+        <ErrorAlert message="Cannot reach the server." onRetry={() => void loadUser()} />
       </div>
     );
   }

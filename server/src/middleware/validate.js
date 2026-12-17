@@ -8,11 +8,7 @@ const emailRule = body('email')
   .isEmail().withMessage('Enter a valid email');
 
 export const registerRules = [
-  body('name')
-    .isString().withMessage('Name is required').bail()
-    .trim()
-    .notEmpty().withMessage('Name is required').bail()
-    .isLength({ max: 80 }).withMessage('Name can have at most 80 characters'),
+  textRule('name', 'Name', 80),
   emailRule,
   body('password')
     .isString().withMessage('Password is required').bail()
@@ -27,6 +23,23 @@ export const loginRules = [
     .isString().withMessage('Password is required').bail()
     .notEmpty().withMessage('Password is required'),
 ];
+
+// Checks a required text field with a maximum length
+function textRule(field, label, max) {
+  return body(field)
+    .isString().withMessage(`${label} is required`).bail()
+    .trim()
+    .notEmpty().withMessage(`${label} is required`).bail()
+    .custom((value) => value.length <= max)
+    .withMessage(`${label} can have at most ${max} characters`);
+}
+
+export const ticketRules = [
+  textRule('title', 'Title', 120),
+  textRule('description', 'Description', 2000),
+];
+
+export const commentRules = [textRule('message', 'Comment', 1000)];
 
 // Runs after the rules: sends a 400 if any rule failed
 export function validate(req, res, next) {

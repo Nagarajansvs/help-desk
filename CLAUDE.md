@@ -2,11 +2,12 @@
 
 A simple full stack app where users raise support tickets and admins manage them.
 
-**Current status:** Phases 1 and 2 done and tested. Phase 3 not started. (Update this line after each phase.)
+**Current status:** Phases 1, 2 and 3 done and tested. Phase 4 not started. (Update this line after each phase.)
 
 ## 1. Rules
 
 ### Features
+
 - Roles: `user` and `admin`
 - User: register/login, create tickets, see only their own tickets, add comments
 - Admin: see all tickets, change status (Open, In Progress, Resolved) and priority, reply, view dashboard counts
@@ -14,6 +15,7 @@ A simple full stack app where users raise support tickets and admins manage them
 - Last phase: email the user when their ticket status changes
 
 ### Tech stack
+
 - MERN monorepo: `/server` and `/client`, each with its own `package.json`
 - Server: Node + Express + MongoDB/Mongoose, JavaScript (ES modules, `import`/`export`)
 - Client: React + Vite + TypeScript + Bootstrap 5
@@ -22,18 +24,21 @@ A simple full stack app where users raise support tickets and admins manage them
 - Use only free/open-source npm packages
 
 ### Secrets
+
 - Use `.env` for all secrets, never hardcode them
 - Keep a `.env.example` (names only, no real values) in both `/server` and `/client`
 - `.env` must be in `.gitignore` before any `.env` file is created
 - Anything starting with `VITE_` is visible in the browser, so never put a secret there
 
 ### Way of working
+
 - Do one phase at a time. **Stop and wait for the user's confirmation before the next phase.**
 - The user is a frontend developer learning backend. After each task, explain what was done in simple English, and explain each new backend term the first time it appears.
 - Do not add features or packages that are not in this plan without asking
 - Run the phase's tests before saying it is done, and report any failure honestly
 
 ### Code and security
+
 - Clean structure: routes, controllers, models, middleware, utils
 - Routes only map URLs to controllers; logic lives in controllers
 - Hash passwords with bcrypt; never return the password in a response
@@ -79,22 +84,23 @@ help-desk/
 ```
 
 ### Main packages
+
 - Server: `express`, `mongoose`, `dotenv`, `cors`, `helmet`, `bcryptjs`, `jsonwebtoken`, `express-validator`, `express-rate-limit`, and `nodemon` (dev only)
 - Client: `react-router-dom`, `axios`, `bootstrap`
 - Brevo needs no package: use Node's built-in `fetch`
 
 ### Environment variables
 
-| Where | Name | Purpose |
-|---|---|---|
-| server | `PORT` | Local port, e.g. 5000 (Render sets its own) |
-| server | `MONGO_URI` | Atlas connection string |
-| server | `JWT_SECRET` | Long random string used to sign login tokens |
-| server | `JWT_EXPIRES_IN` | e.g. `7d` |
-| server | `CLIENT_URL` | Frontend URL allowed by CORS |
-| server | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used only by the seed script |
-| server | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Phase 7 only |
-| client | `VITE_API_URL` | Backend URL, e.g. `http://localhost:5000/api` |
+| Where  | Name                                             | Purpose                                       |
+| ------ | ------------------------------------------------ | --------------------------------------------- |
+| server | `PORT`                                           | Local port, e.g. 5000 (Render sets its own)   |
+| server | `MONGO_URI`                                      | Atlas connection string                       |
+| server | `JWT_SECRET`                                     | Long random string used to sign login tokens  |
+| server | `JWT_EXPIRES_IN`                                 | e.g. `7d`                                     |
+| server | `CLIENT_URL`                                     | Frontend URL allowed by CORS                  |
+| server | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`    | Used only by the seed script                  |
+| server | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Phase 7 only                                  |
+| client | `VITE_API_URL`                                   | Backend URL, e.g. `http://localhost:5050/api` |
 
 ## 3. Database models
 
@@ -102,32 +108,32 @@ All models use `timestamps: true`, which adds `createdAt` and `updatedAt`.
 
 **User**
 
-| Field | Type | Notes |
-|---|---|---|
-| name | String | required |
-| email | String | required, unique, lowercase |
+| Field    | Type   | Notes                                                      |
+| -------- | ------ | ---------------------------------------------------------- |
+| name     | String | required                                                   |
+| email    | String | required, unique, lowercase                                |
 | password | String | required, min 8 characters, stored hashed, `select: false` |
-| role | String | `user` or `admin`, default `user` |
+| role     | String | `user` or `admin`, default `user`                          |
 
 **Ticket**
 
-| Field | Type | Notes |
-|---|---|---|
-| title | String | required, max 120 |
-| description | String | required, max 2000 |
-| status | String | `Open`, `In Progress`, `Resolved`; default `Open` |
-| priority | String | `Low`, `Medium`, `High`; default `Medium`; only an admin can change it |
-| createdBy | ObjectId → User | required |
+| Field       | Type            | Notes                                                                  |
+| ----------- | --------------- | ---------------------------------------------------------------------- |
+| title       | String          | required, max 120                                                      |
+| description | String          | required, max 2000                                                     |
+| status      | String          | `Open`, `In Progress`, `Resolved`; default `Open`                      |
+| priority    | String          | `Low`, `Medium`, `High`; default `Medium`; only an admin can change it |
+| createdBy   | ObjectId → User | required                                                               |
 
 Indexes: `{ createdBy, createdAt }` and `{ status, createdAt }`, for faster lists.
 
 **Comment** (an admin reply is a comment written by an admin)
 
-| Field | Type | Notes |
-|---|---|---|
-| ticket | ObjectId → Ticket | required, indexed |
-| author | ObjectId → User | required |
-| message | String | required, max 1000 |
+| Field   | Type              | Notes              |
+| ------- | ----------------- | ------------------ |
+| ticket  | ObjectId → Ticket | required, indexed  |
+| author  | ObjectId → User   | required           |
+| message | String            | required, max 1000 |
 
 Relationships: one User has many Tickets; one Ticket has many Comments.
 
@@ -135,21 +141,22 @@ Relationships: one User has many Tickets; one Ticket has many Comments.
 
 Base path: `/api`. Protected routes need the header `Authorization: Bearer <token>`.
 
-| Method | Path | Access | Purpose |
-|---|---|---|---|
-| GET | `/health` | Public | Check that the server is running |
-| POST | `/auth/register` | Public | Create a user account, returns token and user |
-| POST | `/auth/login` | Public | Log in, returns token and user |
-| GET | `/auth/me` | Logged in | Get the current user |
-| POST | `/tickets` | User | Create a ticket |
-| GET | `/tickets` | Logged in | User: own tickets. Admin: all tickets. |
-| GET | `/tickets/:id` | Owner or admin | One ticket |
-| PATCH | `/tickets/:id` | Admin | Change `status` and/or `priority` |
-| GET | `/tickets/:id/comments` | Owner or admin | List comments |
-| POST | `/tickets/:id/comments` | Owner or admin | Add a comment or reply |
-| GET | `/dashboard` | Admin | Total tickets, plus counts by status and priority |
+| Method | Path                    | Access         | Purpose                                           |
+| ------ | ----------------------- | -------------- | ------------------------------------------------- |
+| GET    | `/health`               | Public         | Check that the server is running                  |
+| POST   | `/auth/register`        | Public         | Create a user account, returns token and user     |
+| POST   | `/auth/login`           | Public         | Log in, returns token and user                    |
+| GET    | `/auth/me`              | Logged in      | Get the current user                              |
+| POST   | `/tickets`              | User           | Create a ticket                                   |
+| GET    | `/tickets`              | Logged in      | User: own tickets. Admin: all tickets.            |
+| GET    | `/tickets/:id`          | Owner or admin | One ticket                                        |
+| PATCH  | `/tickets/:id`          | Admin          | Change `status` and/or `priority`                 |
+| GET    | `/tickets/:id/comments` | Owner or admin | List comments                                     |
+| POST   | `/tickets/:id/comments` | Owner or admin | Add a comment or reply                            |
+| GET    | `/dashboard`            | Admin          | Total tickets, plus counts by status and priority |
 
 **List query:** `GET /tickets?search=printer&status=Open&page=1&limit=10`
+
 - `search` looks in title and description; `limit` is at most 50; newest first
 - Response: `{ "tickets": [], "page": 1, "totalPages": 3, "total": 25 }`
 
@@ -161,19 +168,23 @@ Codes: `400` bad input, `401` not logged in, `403` wrong role, `404` not found, 
 Test APIs with Postman or the Thunder Client extension in VS Code.
 
 ### Phase 1: Project setup
+
 Build: `.gitignore`, both apps, `.env.example` files, Atlas connection, `/api/health`, error handler, a client page that calls the health API.
 Needs from the user: a free Atlas cluster and its connection string in `server/.env`.
 
 Test:
+
 - [ ] `npm run dev` in `/server` prints "MongoDB connected"
 - [ ] `GET /api/health` returns `200`
 - [ ] `npm run dev` in `/client` shows a Bootstrap-styled page saying the API is connected
 - [ ] `git status` does not list any `.env` file
 
 ### Phase 2: Register and login
+
 Build: User model, auth APIs, auth and role middleware, login rate limit, admin seed script; login and register pages, AuthContext, protected pages, logout.
 
 Test:
+
 - [ ] Register, log out, log in, and refresh: still logged in
 - [ ] Wrong password gives `401`; a used email gives `409`
 - [ ] `/auth/me` without a token gives `401`
@@ -182,18 +193,22 @@ Test:
 - [ ] In Atlas, the stored password is a hash
 
 ### Phase 3: Tickets and comments (user side)
+
 Build: Ticket and Comment models, create/list/detail APIs, comment APIs; ticket list, new ticket and ticket detail pages.
 
 Test:
+
 - [ ] Create a ticket: it appears with status Open and priority Medium
 - [ ] An empty title shows a validation error
 - [ ] Add a comment and refresh: it is still there
 - [ ] User B does not see user A's ticket, and opening or commenting on it by ID gives `404`
 
 ### Phase 4: Admin features
+
 Build: update ticket API, dashboard API; admin view of all tickets, status and priority controls, replies, dashboard page.
 
 Test:
+
 - [ ] Admin sees tickets from all users and can reply
 - [ ] Admin changes status and priority; the user sees the change
 - [ ] Dashboard counts match the real tickets
@@ -201,9 +216,11 @@ Test:
 - [ ] An invalid status gives `400`
 
 ### Phase 5: Search, filter and pagination
+
 Build: query options on `GET /tickets`; search box, status dropdown and page buttons.
 
 Test (with at least 12 tickets):
+
 - [ ] Search, filter, and both together return the right tickets
 - [ ] Page 2 shows the next tickets; changing a filter returns to page 1
 - [ ] Searching `(` or `.*` does not cause an error
@@ -211,11 +228,13 @@ Test (with at least 12 tickets):
 - [ ] No results shows a friendly message
 
 ### Phase 6: Deploy
+
 Build: production settings, `vercel.json`, README setup steps.
 Render: root directory `server`. Vercel: root directory `client`. Environment variables are set in each dashboard.
 Needs from the user: GitHub, Render and Vercel accounts, and Atlas network access that allows Render to connect.
 
 Test:
+
 - [ ] The live `/api/health` returns `200`
 - [ ] The full user and admin flow works on the Vercel URL with no CORS errors
 - [ ] Refreshing a page such as `/tickets` does not give a 404
@@ -224,12 +243,14 @@ Test:
 Note: a free Render service sleeps when idle, so the first request can be slow.
 
 ### Phase 7: Email on status change
+
 Build: `utils/sendEmail.js` using the Brevo HTTP API, called when a ticket's status changes.
 Needs from the user: a Brevo account, an API key and a verified sender email.
 
 Rules: send only when the status really changed. If the email fails, log it, but the ticket update must still succeed.
 
 Test:
+
 - [ ] Open → In Progress sends one email to the ticket owner
 - [ ] Changing only the priority, or saving the same status, sends nothing
 - [ ] With a wrong API key, the status still updates and the error is logged
