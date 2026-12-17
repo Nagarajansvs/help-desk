@@ -5,8 +5,11 @@ import { connectDB } from "./config/db.js";
 const PORT = process.env.PORT || 5050;
 
 try {
-  if (!process.env.JWT_SECRET) {
-    throw new Error("JWT_SECRET is missing. Add it to server/.env");
+  // Without CLIENT_URL, CORS would allow every website
+  for (const name of ["JWT_SECRET", "CLIENT_URL"]) {
+    if (!process.env[name]) {
+      throw new Error(`${name} is missing. Add it to server/.env`);
+    }
   }
 
   // Connect to the database first, then start accepting requests

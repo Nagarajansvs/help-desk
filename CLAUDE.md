@@ -2,7 +2,7 @@
 
 A simple full stack app where users raise support tickets and admins manage them.
 
-**Current status:** Phases 1 to 5 done and tested. Phase 6 not started. (Update this line after each phase.)
+**Current status:** Phases 1 to 5 done and tested. Phase 6 code ready; waiting for the user to deploy and test it. Phase 7 not started. (Update this line after each phase.)
 
 ## 1. Rules
 
@@ -78,7 +78,7 @@ help-desk/
         ├── App.tsx              # page routes
         ├── api/                 # axios setup and API functions
         ├── context/             # AuthContext.tsx
-        ├── components/          # Navbar, ProtectedRoute, badges, Pagination
+        ├── components/          # Navbar, ProtectedRoute, badges, Pagination, WakeUpNotice
         ├── pages/               # Login, Register, Tickets, NewTicket, TicketDetail, Dashboard
         └── types/               # shared TypeScript types
 ```
@@ -98,6 +98,7 @@ help-desk/
 | server | `JWT_SECRET`                                     | Long random string used to sign login tokens  |
 | server | `JWT_EXPIRES_IN`                                 | e.g. `7d`                                     |
 | server | `CLIENT_URL`                                     | Frontend URL allowed by CORS                  |
+| server | `TRUST_PROXY_HOPS`                               | Proxies in front: empty locally, 3 on Render  |
 | server | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`    | Used only by the seed script                  |
 | server | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Phase 7 only                                  |
 | client | `VITE_API_URL`                                   | Backend URL, e.g. `http://localhost:5050/api` |

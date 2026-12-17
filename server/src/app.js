@@ -8,9 +8,16 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+// On Render, requests pass through proxies before they reach us. This is how many of them
+// to trust, so req.ip is the visitor's real address. The rate limits need that.
+// Locally there is no proxy, so it is off.
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS) || false);
+
 // Middleware: runs on every request, from top to bottom
 app.use(helmet()); // adds security headers to responses
-app.use(cors({ origin: process.env.CLIENT_URL })); // lets our frontend call this API
+// Lets only our frontend call this API from a browser.
+// Browsers send the address without a "/" at the end, so remove it if there is one.
+app.use(cors({ origin: process.env.CLIENT_URL?.replace(/\/+$/, '') }));
 app.use(express.json()); // turns a JSON request body into req.body
 
 // Routes

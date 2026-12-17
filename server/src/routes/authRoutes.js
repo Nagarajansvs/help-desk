@@ -14,7 +14,14 @@ const loginLimiter = rateLimit({
   message: { message: 'Too many login attempts. Try again in 15 minutes' },
 });
 
-router.post('/register', registerRules, validate, register);
+// At most 10 register attempts per hour from one IP address
+const registerLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  message: { message: 'Too many register attempts. Try again in 1 hour' },
+});
+
+router.post('/register', registerLimiter, registerRules, validate, register);
 router.post('/login', loginLimiter, loginRules, validate, login);
 router.get('/me', protect, getMe);
 
