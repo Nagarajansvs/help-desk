@@ -1,29 +1,39 @@
-import { useEffect, useState } from 'react';
-import { getHealth } from './api/health';
-
-type Status = 'loading' | 'connected' | 'error';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import { useAuth } from './context/AuthContext';
+import Dashboard from './pages/Dashboard';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Tickets from './pages/Tickets';
 
 export default function App() {
-  const [status, setStatus] = useState<Status>('loading');
-
-  useEffect(() => {
-    getHealth()
-      // Check the message too, so a wrong API address is not reported as connected
-      .then((data) => setStatus(data.message === 'API is running' ? 'connected' : 'error'))
-      .catch(() => setStatus('error'));
-  }, []);
+  const { user } = useAuth();
+  const home = user?.role === 'admin' ? '/dashboard' : '/tickets';
 
   return (
-    <main className="container py-5">
-      <h1 className="mb-4">Help Desk</h1>
+    <>
+      <Navbar />
+      <main className="container py-4">
+        <Routes>
+          {/* Anyone can open these */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-      {status === 'loading' && <div className="alert alert-secondary">Checking the API...</div>}
-      {status === 'connected' && <div className="alert alert-success">API is connected</div>}
-      {status === 'error' && (
-        <div className="alert alert-danger">
-          Cannot reach the API. Is the server running, and is VITE_API_URL set in client/.env?
-        </div>
-      )}
-    </main>
+          {/* Login needed */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/tickets" element={<Tickets />} />
+          </Route>
+
+          {/* Admin only */}
+          <Route element={<ProtectedRoute adminOnly />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+          </Route>
+
+          {/* Any other address goes to the home page */}
+          <Route path="*" element={<Navigate to={home} replace />} />
+        </Routes>
+      </main>
+    </>
   );
 }

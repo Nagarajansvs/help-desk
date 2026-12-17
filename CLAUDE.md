@@ -2,7 +2,7 @@
 
 A simple full stack app where users raise support tickets and admins manage them.
 
-**Current status:** Phase 1 done and tested. Phase 2 not started. (Update this line after each phase.)
+**Current status:** Phases 1 and 2 done and tested. Phase 3 not started. (Update this line after each phase.)
 
 ## 1. Rules
 

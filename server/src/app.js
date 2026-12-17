@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import authRoutes from './routes/authRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -14,6 +15,7 @@ app.use(express.json()); // turns a JSON request body into req.body
 app.get('/api/health', (req, res) => {
   res.json({ message: 'API is running' });
 });
+app.use('/api/auth', authRoutes);
 
 // These must stay last
 app.use(notFound);
