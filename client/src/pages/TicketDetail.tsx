@@ -54,7 +54,7 @@ export default function TicketDetail() {
                 {isAdmin && <TicketOwner ticket={ticket} />}
                 <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
                   <TicketBadges ticket={ticket} />
-                  <small className="text-secondary">
+                  <small className="text-body-secondary">
                     Created {new Date(ticket.createdAt).toLocaleString()}
                   </small>
                 </div>
@@ -69,15 +69,15 @@ export default function TicketDetail() {
             {isAdmin && <AdminControls ticket={ticket} onUpdated={setTicket} />}
 
             <h2 className="h5">Comments ({comments.length})</h2>
-            {comments.length === 0 && <p className="text-secondary">No comments yet.</p>}
+            {comments.length === 0 && <p className="text-body-secondary">No comments yet.</p>}
             {comments.map((comment) => (
               <div key={comment._id} className="border rounded p-3 mb-2">
                 <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                   <strong className="text-break">{comment.author?.name ?? 'Deleted user'}</strong>
                   {comment.author?.role === 'admin' && (
-                    <span className="badge text-bg-dark">Admin</span>
+                    <span className="badge text-bg-light">Admin</span>
                   )}
-                  <small className="text-secondary">
+                  <small className="text-body-secondary">
                     {new Date(comment.createdAt).toLocaleString()}
                   </small>
                 </div>

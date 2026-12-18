@@ -7,7 +7,7 @@ const statusColors: Record<TicketStatus, string> = {
 };
 
 const priorityColors: Record<TicketPriority, string> = {
-  Low: 'text-bg-light border',
+  Low: 'bg-body-secondary text-body border',
   Medium: 'text-bg-secondary',
   High: 'text-bg-danger',
 };

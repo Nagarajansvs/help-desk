@@ -100,13 +100,13 @@ export default function Tickets() {
       {!error && result && (
         // While new tickets load, keep the old ones on screen but make them lighter
         <div className={loading ? 'opacity-50' : ''} aria-busy={loading}>
-          <p className="text-secondary small" role="status">
+          <p className="text-body-secondary small" role="status">
             {result.total} {result.total === 1 ? 'ticket' : 'tickets'}
             {result.totalPages > 1 && `, page ${result.page} of ${result.totalPages}`}
           </p>
 
           {result.total === 0 && (
-            <div className="text-center text-secondary border rounded p-5">{getEmptyMessage()}</div>
+            <div className="text-center text-body-secondary border rounded p-5">{getEmptyMessage()}</div>
           )}
 
           <div className="list-group">
@@ -122,7 +122,7 @@ export default function Tickets() {
                   <div className="text-break">
                     <div className="fw-semibold">{ticket.title}</div>
                     {isAdmin && <TicketOwner ticket={ticket} />}
-                    <small className="text-secondary">
+                    <small className="text-body-secondary">
                       Created {new Date(ticket.createdAt).toLocaleString()}
                     </small>
                   </div>

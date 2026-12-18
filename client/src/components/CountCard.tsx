@@ -9,7 +9,7 @@ export default function CountCard({ label, count }: Props) {
     <div className="col-6 col-lg-3">
       <div className="card h-100">
         <div className="card-body">
-          <div className="text-secondary">{label}</div>
+          <div className="text-body-secondary">{label}</div>
           <div className="fs-2 fw-semibold">{count}</div>
         </div>
       </div>

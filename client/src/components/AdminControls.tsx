@@ -76,7 +76,7 @@ export default function AdminControls({ ticket, onUpdated }: Props) {
             <button className="btn btn-primary" disabled={!hasChanges}>
               {submitting ? 'Saving...' : 'Save changes'}
             </button>
-            <span className="text-success" role="status">
+            <span className="text-success-emphasis" role="status">
               {saved && 'Changes saved'}
             </span>
           </div>

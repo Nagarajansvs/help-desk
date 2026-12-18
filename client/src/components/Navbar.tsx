@@ -5,7 +5,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav className="navbar navbar-expand navbar-dark bg-dark">
+    <nav className="navbar navbar-expand bg-body-tertiary border-bottom">
       <div className="container flex-wrap">
         <Link className="navbar-brand" to="/">
           Help Desk
