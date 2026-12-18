@@ -28,6 +28,7 @@ _Save the images in `docs/screenshots/` and add them here, for example:_
 - Register, log in and stay logged in after a refresh
 - Create tickets and see only their own
 - Add comments to their tickets
+- Get an email when an admin changes the status of their ticket
 
 **Admins**
 
@@ -56,6 +57,7 @@ _Save the images in `docs/screenshots/` and add them here, for example:_
 | Server | Node.js, Express, JavaScript (ES modules) |
 | Database | MongoDB Atlas with Mongoose |
 | Login | JSON Web Tokens (JWT) and bcrypt |
+| Email | Brevo HTTP API |
 | Hosting | Vercel (client), Render (server) |
 
 ## Run it locally
@@ -116,6 +118,11 @@ Never commit a `.env` file. Only the `.env.example` files, which have no real va
 | `CLIENT_URL` | Address of the client. Only this site may call the API from a browser. |
 | `TRUST_PROXY_HOPS` | Number of proxies in front of the server. Empty locally, `3` on Render. |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin, used only by `npm run seed:admin` |
+| `BREVO_API_KEY` | Brevo API key, used to send emails (secret) |
+| `EMAIL_FROM` | Sender address, verified in Brevo |
+| `EMAIL_FROM_NAME` | Sender name, e.g. `Help Desk` |
+
+The three email variables are optional. Without them the app works, but sends no emails.
 
 **Client**
 

@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js';
 import ticketRoutes from './routes/ticketRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { getClientUrl } from './utils/getClientUrl.js';
 
 const app = express();
 
@@ -15,9 +16,7 @@ app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS) || false);
 
 // Middleware: runs on every request, from top to bottom
 app.use(helmet()); // adds security headers to responses
-// Lets only our frontend call this API from a browser.
-// Browsers send the address without a "/" at the end, so remove it if there is one.
-app.use(cors({ origin: process.env.CLIENT_URL?.replace(/\/+$/, '') }));
+app.use(cors({ origin: getClientUrl() })); // lets only our frontend call this API from a browser
 app.use(express.json()); // turns a JSON request body into req.body
 
 // Routes
