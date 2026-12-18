@@ -12,13 +12,21 @@ const priorityColors: Record<TicketPriority, string> = {
   High: 'text-bg-danger',
 };
 
+export function StatusBadge({ status }: { status: TicketStatus }) {
+  return <span className={`badge ${statusColors[status]}`}>{status}</span>;
+}
+
+// "label" replaces the text, e.g. "High priority" where there is no column heading
+export function PriorityBadge({ priority, label }: { priority: TicketPriority; label?: string }) {
+  return <span className={`badge ${priorityColors[priority]}`}>{label ?? priority}</span>;
+}
+
+// Both badges next to each other
 export default function TicketBadges({ ticket }: { ticket: Ticket }) {
   return (
     <span className="d-inline-flex flex-wrap gap-1">
-      <span className={`badge ${statusColors[ticket.status]}`}>{ticket.status}</span>
-      <span className={`badge ${priorityColors[ticket.priority]}`}>
-        {ticket.priority} priority
-      </span>
+      <StatusBadge status={ticket.status} />
+      <PriorityBadge priority={ticket.priority} label={`${ticket.priority} priority`} />
     </span>
   );
 }

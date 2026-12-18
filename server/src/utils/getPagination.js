@@ -1,4 +1,4 @@
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 5; // tickets per page
 const MAX_LIMIT = 50; // stops someone asking for thousands of tickets at once
 
 // Returns the value as a whole number of 1 or more, or the fallback if it is not one

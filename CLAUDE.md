@@ -156,10 +156,10 @@ Base path: `/api`. Protected routes need the header `Authorization: Bearer <toke
 | POST   | `/tickets/:id/comments` | Owner or admin | Add a comment or reply                            |
 | GET    | `/dashboard`            | Admin          | Total tickets, plus counts by status and priority |
 
-**List query:** `GET /tickets?search=printer&status=Open&page=1&limit=10`
+**List query:** `GET /tickets?search=printer&status=Open&page=1&limit=5`
 
-- `search` looks in title and description; `limit` is at most 50; newest first
-- Response: `{ "tickets": [], "page": 1, "totalPages": 3, "total": 25 }`
+- `search` looks in title and description; `limit` is 5 by default and at most 50; newest first
+- Response: `{ "tickets": [], "page": 1, "totalPages": 5, "total": 25 }`
 
 **Errors:** always `{ "message": "..." }`, with an optional `errors` list for form fields.
 Codes: `400` bad input, `401` not logged in, `403` wrong role, `404` not found, `409` email already used, `429` too many attempts, `500` server error.

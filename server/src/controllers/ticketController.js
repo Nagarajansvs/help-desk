@@ -16,7 +16,7 @@ export async function createTicket(req, res) {
   res.status(201).json({ ticket });
 }
 
-// GET /api/tickets?search=printer&status=Open&page=1&limit=10
+// GET /api/tickets?search=printer&status=Open&page=1&limit=5
 export async function getTickets(req, res) {
   // An empty filter means "every ticket", so only admins may get it
   const filter = req.user.role === 'admin' ? {} : { createdBy: req.user._id };
