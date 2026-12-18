@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getFormErrors } from '../api/errors';
 import { getTickets } from '../api/tickets';
 import ErrorAlert from '../components/ErrorAlert';
 import Loading from '../components/Loading';
 import Pagination from '../components/Pagination';
-import TicketBadges from '../components/TicketBadges';
 import TicketFilters from '../components/TicketFilters';
-import TicketOwner from '../components/TicketOwner';
+import TicketTable from '../components/TicketTable';
 import { useAuth } from '../context/AuthContext';
 import { TICKET_STATUSES } from '../types/ticket';
 import type { TicketPage } from '../types/ticket';
@@ -16,7 +15,6 @@ import type { TicketPage } from '../types/ticket';
 export default function Tickets() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
-  const location = useLocation();
 
   // The URL is the only place that stores the search, status and page,
   // e.g. /tickets?search=printer&status=Open&page=2
@@ -109,30 +107,9 @@ export default function Tickets() {
             <div className="text-center text-body-secondary border rounded p-5">{getEmptyMessage()}</div>
           )}
 
-          <div className="list-group">
-            {result.tickets.map((ticket) => (
-              <Link
-                key={ticket._id}
-                to={`/tickets/${ticket._id}`}
-                // Lets the "Back" link on the ticket page return to this same list
-                state={{ listSearch: location.search }}
-                className="list-group-item list-group-item-action py-3"
-              >
-                <div className="d-flex flex-column flex-md-row justify-content-between gap-2">
-                  <div className="text-break">
-                    <div className="fw-semibold">{ticket.title}</div>
-                    {isAdmin && <TicketOwner ticket={ticket} />}
-                    <small className="text-body-secondary">
-                      Created {new Date(ticket.createdAt).toLocaleString()}
-                    </small>
-                  </div>
-                  <div className="flex-shrink-0">
-                    <TicketBadges ticket={ticket} />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {result.tickets.length > 0 && (
+            <TicketTable tickets={result.tickets} showOwner={isAdmin} />
+          )}
 
           <Pagination page={result.page} totalPages={result.totalPages} onChange={changePage} />
         </div>
