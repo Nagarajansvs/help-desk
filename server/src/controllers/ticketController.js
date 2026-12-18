@@ -1,6 +1,7 @@
 import Ticket from '../models/Ticket.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { getPagination } from '../utils/getPagination.js';
+import { sendStatusEmail } from '../utils/statusEmail.js';
 
 // populate() swaps the createdBy id for these details from the User collection
 const OWNER_FIELDS = 'name email';
@@ -51,6 +52,7 @@ export async function updateTicket(req, res) {
   // Take only these two fields, so an admin cannot change the title or the owner
   const { status, priority } = req.body;
   const { ticket } = req;
+  const oldStatus = ticket.status; // remember it, to know if it really changed
 
   if (status) ticket.status = status;
   if (priority) ticket.priority = priority;
@@ -58,4 +60,11 @@ export async function updateTicket(req, res) {
 
   await ticket.populate('createdBy', OWNER_FIELDS);
   res.json({ ticket });
+
+  // Email the owner only when the status is different, not for priority only or the same status.
+  // No "await": the admin gets the answer above first, and a slow or failed email
+  // cannot undo the change. sendStatusEmail never throws.
+  if (ticket.status !== oldStatus) {
+    void sendStatusEmail(ticket, oldStatus);
+  }
 }
